@@ -2,8 +2,8 @@
 
 This is a small local web app for your staff to:
 
-- search Interakt contacts by name, phone number, or trait value
-- turn the chatbot on or off with one button
+- search Interakt contacts by name or phone number
+- turn the chatbot back on after a human handoff
 - avoid exposing your Interakt API key in the browser
 
 ## Important Interakt constraint
@@ -20,7 +20,7 @@ Because of that, the safest setup is:
 
 1. Create a custom Interakt trait such as `chatbot_status`
 2. Use values like `active` and `inactive`
-3. In your chatbot trigger / flow logic, only continue when `chatbot_status = active`
+3. In your chatbot trigger / flow logic, stop the chatbot only when `chatbot_status = inactive`
 4. When staff want to take over, switch the trait to `inactive`
 5. When the conversation is done, switch it back to `active`
 
@@ -51,7 +51,7 @@ node server.js
 ## Staff workflow
 
 1. Search the customer by phone number or name
-2. Click `Turn Chatbot Off` when a human should reply
+2. If the customer was handed to staff, the chatbot will already be off
 3. Click `Turn Chatbot On` when the chatbot should take over again
 
 ## How it works

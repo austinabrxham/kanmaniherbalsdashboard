@@ -54,56 +54,6 @@
           <div id="feedback" class="feedback" hidden></div>
           <div id="results" class="results"></div>
         </section>
-
-        <aside class="panel settings-panel">
-          <div class="panel-head">
-            <div>
-              <p class="eyebrow">How This Works</p>
-              <h2>Simple staff workflow</h2>
-            </div>
-          </div>
-
-          <div class="note">
-            <strong>What staff will do</strong>
-            <p>
-              1. Search the customer by phone number or name.<br />
-              2. If a person should take over, click <code>Turn Chatbot Off</code>.<br />
-              3. When the conversation is done, click <code>Turn Chatbot On</code>.
-            </p>
-          </div>
-
-          <div class="note">
-            <strong>Behind the scenes</strong>
-            <p>
-              This dashboard uses the Interakt custom trait
-              <code>chatbot_status</code>. Set your flow builder to continue only
-              when <code>chatbot_status = active</code>.
-            </p>
-          </div>
-
-          <details class="advanced-box">
-            <summary>Advanced settings</summary>
-            <div class="settings-grid">
-              <label>
-                <span>Country code</span>
-                <input id="countryCode" type="text" />
-              </label>
-              <label>
-                <span>Trait name</span>
-                <input id="traitName" type="text" />
-              </label>
-              <label>
-                <span>Chatbot on value</span>
-                <input id="activeValue" type="text" />
-              </label>
-              <label>
-                <span>Chatbot off value</span>
-                <input id="inactiveValue" type="text" />
-              </label>
-            </div>
-            <button id="saveSettingsButton" class="secondary">Save advanced settings</button>
-          </details>
-        </aside>
       </main>
     </div>
 

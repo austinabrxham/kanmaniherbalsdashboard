@@ -101,7 +101,7 @@ h1 {
 }
 
 .layout {
-  grid-template-columns: 1.65fr 1fr;
+  grid-template-columns: 1fr;
 }
 
 .panel {
@@ -172,7 +172,6 @@ button.secondary {
   margin-bottom: 16px;
 }
 
-.settings-grid label,
 .switch-wrap {
   display: grid;
   gap: 6px;
@@ -290,24 +289,6 @@ button.secondary {
 
 .note.warning {
   background: rgba(199, 93, 44, 0.1);
-}
-
-.advanced-box {
-  margin-top: 18px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.45);
-}
-
-.advanced-box summary {
-  cursor: pointer;
-  font-weight: 600;
-  margin-bottom: 14px;
-}
-
-details[open] summary {
-  margin-bottom: 16px;
 }
 
 code {

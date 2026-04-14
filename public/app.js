@@ -1,5 +1,10 @@
 const state = {
-  config: null,
+  config: {
+    countryCode: "+91",
+    traitName: "chatbot_status",
+    activeValue: "active",
+    inactiveValue: "inactive"
+  },
   contacts: []
 };
 
@@ -11,12 +16,7 @@ const elements = {
   searchButton: document.getElementById("searchButton"),
   results: document.getElementById("results"),
   feedback: document.getElementById("feedback"),
-  template: document.getElementById("contactTemplate"),
-  countryCode: document.getElementById("countryCode"),
-  traitName: document.getElementById("traitName"),
-  activeValue: document.getElementById("activeValue"),
-  inactiveValue: document.getElementById("inactiveValue"),
-  saveSettingsButton: document.getElementById("saveSettingsButton")
+  template: document.getElementById("contactTemplate")
 };
 
 init();
@@ -31,56 +31,17 @@ function wireEvents() {
     event.preventDefault();
     await searchContacts();
   });
-
-  elements.saveSettingsButton.addEventListener("click", () => {
-    saveSettings();
-    showFeedback("Settings saved in this browser.", false);
-  });
 }
 
 async function loadConfig() {
   try {
     const response = await fetch("/api/config");
     const data = await response.json();
-    state.config = {
-      ...data.defaults,
-      ...readSavedSettings()
-    };
-
-    applySettingsToForm(state.config);
+    state.config.countryCode = data?.defaults?.countryCode || state.config.countryCode;
     updateStatusCard(data.hasApiKey);
   } catch (error) {
     updateStatusCard(false, error.message);
   }
-}
-
-function readSavedSettings() {
-  try {
-    return JSON.parse(localStorage.getItem("interakt-dashboard-settings") || "{}");
-  } catch {
-    return {};
-  }
-}
-
-function saveSettings() {
-  state.config = getSettingsFromForm();
-  localStorage.setItem("interakt-dashboard-settings", JSON.stringify(state.config));
-}
-
-function applySettingsToForm(config) {
-  elements.countryCode.value = config.countryCode || "+91";
-  elements.traitName.value = config.traitName || "chatbot_status";
-  elements.activeValue.value = stringifySetting(config.activeValue);
-  elements.inactiveValue.value = stringifySetting(config.inactiveValue);
-}
-
-function getSettingsFromForm() {
-  return {
-    countryCode: elements.countryCode.value.trim() || "+91",
-    traitName: elements.traitName.value.trim() || "chatbot_status",
-    activeValue: elements.activeValue.value,
-    inactiveValue: elements.inactiveValue.value
-  };
 }
 
 function stringifySetting(value) {
@@ -102,8 +63,6 @@ function updateStatusCard(hasApiKey, errorMessage = "") {
 }
 
 async function searchContacts() {
-  saveSettings();
-
   const query = elements.searchInput.value.trim();
   if (!query) {
     showFeedback("Enter a name, phone number, or trait value to search.", true);
@@ -141,7 +100,7 @@ function renderContacts() {
     return;
   }
 
-  const config = getSettingsFromForm();
+  const config = state.config;
 
   for (const contact of state.contacts) {
     const fragment = elements.template.content.cloneNode(true);
@@ -153,7 +112,7 @@ function renderContacts() {
     const traitGrid = fragment.querySelector(".trait-grid");
 
     const currentValue = contact.traits?.[config.traitName];
-    const isActive = String(currentValue ?? "") === String(config.activeValue);
+    const isActive = String(currentValue ?? "") !== String(config.inactiveValue);
 
     name.textContent = contact.name || "Unnamed contact";
     meta.textContent = [
@@ -203,7 +162,7 @@ function buildTraitDisplay(contact, selectedTraitName) {
 
 async function toggleChatbot(button, contact, chatbotActive) {
   const previousText = button.textContent;
-  const settings = getSettingsFromForm();
+  const settings = state.config;
 
   button.disabled = true;
   button.textContent = chatbotActive ? "Activating…" : "Pausing…";
