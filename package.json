@@ -1,0 +1,9 @@
+{
+  "name": "interakt-chatbot-toggle-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local dashboard to search Interakt contacts and toggle a chatbot control trait.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interakt Chatbot Toggle</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Interakt Support Console</p>
+          <h1>Turn the chatbot on or off for a customer.</h1>
+          <p class="subcopy">
+            Search for the customer, then use one button to hand the chat to a
+            person or switch the chatbot back on.
+          </p>
+        </div>
+        <div class="status-card" id="apiStatusCard">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Server status</strong>
+            <p id="apiStatusText">Checking Interakt connection…</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Customer Search</p>
+              <h2>Find a customer</h2>
+            </div>
+          </div>
+
+          <form id="searchForm" class="search-row">
+            <input
+              id="searchInput"
+              name="query"
+              type="search"
+              placeholder="Enter phone number or customer name"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" id="searchButton">Search</button>
+          </form>
+
+          <p class="helper">
+            Staff only need to search and click the button on the customer card.
+          </p>
+
+          <div id="feedback" class="feedback" hidden></div>
+          <div id="results" class="results"></div>
+        </section>
+
+        <aside class="panel settings-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">How This Works</p>
+              <h2>Simple staff workflow</h2>
+            </div>
+          </div>
+
+          <div class="note">
+            <strong>What staff will do</strong>
+            <p>
+              1. Search the customer by phone number or name.<br />
+              2. If a person should take over, click <code>Turn Chatbot Off</code>.<br />
+              3. When the conversation is done, click <code>Turn Chatbot On</code>.
+            </p>
+          </div>
+
+          <div class="note">
+            <strong>Behind the scenes</strong>
+            <p>
+              This dashboard uses the Interakt custom trait
+              <code>chatbot_status</code>. Set your flow builder to continue only
+              when <code>chatbot_status = active</code>.
+            </p>
+          </div>
+
+          <details class="advanced-box">
+            <summary>Advanced settings</summary>
+            <div class="settings-grid">
+              <label>
+                <span>Country code</span>
+                <input id="countryCode" type="text" />
+              </label>
+              <label>
+                <span>Trait name</span>
+                <input id="traitName" type="text" />
+              </label>
+              <label>
+                <span>Chatbot on value</span>
+                <input id="activeValue" type="text" />
+              </label>
+              <label>
+                <span>Chatbot off value</span>
+                <input id="inactiveValue" type="text" />
+              </label>
+            </div>
+            <button id="saveSettingsButton" class="secondary">Save advanced settings</button>
+          </details>
+        </aside>
+      </main>
+    </div>
+
+    <template id="contactTemplate">
+      <article class="contact-card">
+        <div class="contact-main">
+          <div>
+            <h3 class="contact-name"></h3>
+            <p class="contact-meta"></p>
+            <p class="status-pill"></p>
+          </div>
+          <div class="switch-wrap">
+            <span>Chatbot control</span>
+            <button type="button" class="toggle-button" aria-pressed="false"></button>
+          </div>
+        </div>
+        <dl class="trait-grid"></dl>
+      </article>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
